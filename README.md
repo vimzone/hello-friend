@@ -1,2 +1,2 @@
 # Hello-Friend
-Android App in Kotlin. Hello Friend is an app for people to meet new friends.
+Hello Friend is a chat application in progress.
