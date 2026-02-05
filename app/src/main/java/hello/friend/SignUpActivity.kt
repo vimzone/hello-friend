@@ -1,9 +1,9 @@
 package hello.friend
 
 import android.content.Intent
-import android.net.Uri
+//import android.net.Uri
 import android.os.Bundle
-import android.util.Log
+//import android.util.Log
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
@@ -12,8 +12,8 @@ import androidx.appcompat.app.AppCompatActivity
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.database.DatabaseReference
 import com.google.firebase.database.FirebaseDatabase
-import com.google.firebase.storage.FirebaseStorage
-import com.google.firebase.storage.StorageReference
+//import com.google.firebase.storage.FirebaseStorage
+//import com.google.firebase.storage.StorageReference
 
 class SignUpActivity : AppCompatActivity () {
 
@@ -25,8 +25,8 @@ class SignUpActivity : AppCompatActivity () {
     private lateinit var btnSelectPhoto: Button
     private lateinit var auth: FirebaseAuth
     private lateinit var dbRef: DatabaseReference
-    private lateinit var filepath: Uri
-    private var storageRef: StorageReference? = null
+    //private lateinit var filepath: Uri
+    //private var storageRef: StorageReference? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -55,22 +55,7 @@ class SignUpActivity : AppCompatActivity () {
 
             signUp(name, email, password)
         }
-
-        storageRef = FirebaseStorage.getInstance().reference
-
-        btnSelectPhoto.setOnClickListener {
-            uploadFile()
-        }
     }
-
-        private fun uploadFile() {
-
-            val intent = Intent()
-            intent.setType("images/*")
-            intent.setAction(Intent.ACTION_GET_CONTENT)
-            startActivityForResult(Intent.createChooser(intent, "Select Photo"), 111)
-
-        }
 
     private fun signUp(name: String, email: String, password: String) {
         // Create a user
@@ -84,7 +69,7 @@ class SignUpActivity : AppCompatActivity () {
                     finish()
                     startActivity(intent)
 
-                    uploadImageToFirebaseStorage()
+                    //uploadImageToFirebaseStorage()
 
                 } else {
                     Toast.makeText(this@SignUpActivity, "Error", Toast.LENGTH_SHORT).show()
@@ -93,24 +78,8 @@ class SignUpActivity : AppCompatActivity () {
     }
 
     private fun addUserToDatabase(name: String, email: String, uid: String) {
-        dbRef = FirebaseDatabase.getInstance("https://hello-friend-app-default-rtdb.europe-west1.firebasedatabase.app/").reference
+        dbRef = FirebaseDatabase.getInstance("").reference
         // Create a unique id for every user
-        dbRef.child("User").child(uid).setValue(User(name,email,uid))
-    }
-
-    private fun uploadImageToFirebaseStorage() {
-
-        //val filename = UUID.randomUUID().toString()
-        val storageRef = FirebaseStorage.getInstance().getReference("gs://hello-friend-app.appspot.com")
-
-        storageRef.putFile(filepath)
-            .addOnSuccessListener {
-                Log.d("SignUpActivity", "Uploaded image: ${it.metadata?.path}")
-            }
-        storageRef.downloadUrl.addOnSuccessListener {
-            Log.d("SignUpActivity", "File location: $it")
-
-        }
-
+        dbRef.child("User").child(uid).setValue(UserData(name, email, uid))
     }
 }

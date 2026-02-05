@@ -46,9 +46,10 @@ class LoginActivity : AppCompatActivity() {
             auth.signInWithEmailAndPassword(email, password)
                 .addOnCompleteListener(this) { task ->
                     if (task.isSuccessful) {
-                        // Logs in a user
+                        // Log in as a user
                         val intent = Intent(this@LoginActivity, MainActivity::class.java)
                         startActivity(intent)
+                        // Error message if login is not successful
                     } else {
                         Toast.makeText(this@LoginActivity, "User does not exist", Toast.LENGTH_SHORT).show()
                     }
